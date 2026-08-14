@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ArdyShop - E-Commerce</title>
+
+
+    <style>
+
+        /* ==============================
+           CSS DASAR
+        ============================== */
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            background-color: #000;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: white;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #aaa;
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+            margin: 20px 8%;
+            padding: 45px;
+            background-color: #ddd;
+            border-radius: 10px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-text {
+            width: 50%;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .hero p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .hero img {
+            width: 40%;
+            border-radius: 10px;
+        }
+
+
+        /* ==============================
+           BUTTON
+        ============================== */
+
+        .btn {
+            background-color: #000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #444;
+        }
+
+
+        /* ==============================
+           SECTION
+        ============================== */
+
+        section {
+            padding: 35px 8%;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .judul h2 {
+            font-size: 28px;
+            color: #111;
+        }
+
+        .judul p {
+            color: #666;
+        }
+
+
+        /* ==============================
+           PRODUK
+        ============================== */
+
+        .produk {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .card h3 {
+            color: #111;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .harga {
+            color: #000 !important;
+            font-size: 16px !important;
+            font-weight: bold;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 9px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ddd;
+            color: #111;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #000;
+            color: white;
+        }
+
+
+        /* ==============================
+           TENTANG KAMI
+        ============================== */
+
+        .tentang {
+            background-color: white;
+            line-height: 1.7;
+        }
+
+        .tentang strong {
+            color: #000;
+        }
+
+
+        /* ==============================
+           TABLE
+        ============================== */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #000;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #eee;
+        }
+
+
+        /* ==============================
+           MEDIA
+        ============================== */
+
+        .media {
+            background-color: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+
+        /* ==============================
+           FORM
+        ============================== */
+
+        form {
+            background-color: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border: 2px solid #000;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+
+        /* ==============================
+           LINK
+        ============================== */
+
+        .link {
+            color: #000;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer h3 {
+            color: white;
+        }
+
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .hero img {
+                width: 80%;
+                margin-top: 20px;
+            }
+
+            .produk {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .produk {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header>
+
+        <h2>
+            ArdyShop
+        </h2>
+
+
+        <nav>
+
+            <a href="#home">
+                Beranda
+            </a>
+
+            <a href="#produk">
+                Produk
+            </a>
+
+            <a href="#tentang">
+                Tentang
+            </a>
+
+            <a href="#media">
+                Media
+            </a>
+
+            <a href="#kontak">
+                Kontak
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================
+         HERO / BERANDA
+    ====================================== -->
+
+    <div class="hero" id="home">
+
+
+        <div class="hero-text">
+
+            <p>
+                SELAMAT DATANG DI
+                <b>ARDYSHOP</b>
+            </p>
+
+
+            <h1>
+
+                Belanja Online
+                <br>
+                Jadi Lebih Mudah
+
+            </h1>
+
+
+            <p>
+
+                Temukan berbagai produk berkualitas
+                dengan harga <strong>terjangkau</strong>.
+                Belanja mudah, aman, dan nyaman
+                hanya di ArdyShop.
+
+            </p>
+
+
+            <a href="#produk">
+
+                <button class="btn">
+                    Belanja Sekarang
+                </button>
+
+            </a>
+
+        </div>
+
+
+
+        <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"
+            alt="Belanja Online"
+        >
+
+    </div>
+
+
+
+    <!-- =====================================
+         PRODUK
+    ====================================== -->
+
+    <section id="produk">
+
+
+        <div class="judul">
+
+            <h2>
+                Produk Terbaru
+            </h2>
+
+            <p>
+                Produk pilihan dengan harga terjangkau
+            </p>
+
+        </div>
+
+
+
+        <div class="produk">
+
+
+            <!-- PRODUK 1 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"
+                    alt="Tas Wanita"
+                >
+
+
+                <h3>
+                    Tas Wanita
+                </h3>
+
+
+                <p>
+                    Tas simple dan elegan
+                    untuk digunakan sehari-hari.
+                </p>
+
+
+                <p class="harga">
+                    Rp 150.000
+                </p>
+
+
+                <button
+                    onclick="tambahKeranjang('Tas Wanita')"
+                >
+
+                    Tambah ke Keranjang
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUK 2 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80"
+                    alt="Jam Tangan"
+                >
+
+
+                <h3>
+                    Jam Tangan
+                </h3>
+
+
+                <p>
+                    Jam tangan dengan desain
+                    modern dan sederhana.
+                </p>
+
+
+                <p class="harga">
+                    Rp 120.000
+                </p>
+
+
+                <button
+                    onclick="tambahKeranjang('Jam Tangan')"
+                >
+
+                    Tambah ke Keranjang
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUK 3 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+                    alt="Sepatu Casual"
+                >
+
+
+                <h3>
+                    Sepatu Casual
+                </h3>
+
+
+                <p>
+                    Sepatu nyaman untuk
+                    aktivitas sehari-hari.
+                </p>
+
+
+                <p class="harga">
+                    Rp 200.000
+                </p>
+
+
+                <button
+                    onclick="tambahKeranjang('Sepatu Casual')"
+                >
+
+                    Tambah ke Keranjang
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUK 4 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?auto=format&fit=crop&w=500&q=80"
+                    alt="Hijab"
+                >
+
+
+                <h3>
+                    Hijab
+                </h3>
+
+
+                <p>
+                    Hijab nyaman dengan
+                    berbagai pilihan warna.
+                </p>
+
+
+                <p class="harga">
+                    Rp 36.000
+                </p>
+
+
+                <button
+                    onclick="tambahKeranjang('Hijab')"
+                >
+
+                    Tambah ke Keranjang
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         TENTANG KAMI
+    ====================================== -->
+
+    <section
+        id="tentang"
+        class="tentang"
+    >
+
+
+        <div class="judul">
+
+            <h2>
+                Tentang ArdyShop
+            </h2>
+
+        </div>
+
+
+        <p>
+
+            <strong>ArdyShop</strong>
+            adalah website e-commerce sederhana
+            yang menyediakan berbagai produk
+            kebutuhan sehari-hari.
+
+        </p>
+
+
+        <p>
+
+            Website ini dibuat untuk memberikan
+            kemudahan kepada pelanggan dalam
+            melihat produk dan melakukan
+            pemesanan secara online.
+
+        </p>
+
+
+        <h3>
+            Keunggulan ArdyShop
+        </h3>
+
+
+        <!-- LIST -->
+
+        <ul>
+
+            <li>
+                Harga terjangkau
+            </li>
+
+            <li>
+                Produk berkualitas
+            </li>
+
+            <li>
+                Pembayaran aman
+            </li>
+
+            <li>
+                Pelayanan ramah
+            </li>
+
+        </ul>
+
+
+        <h3>
+            Cara Belanja
+        </h3>
+
+
+        <ol>
+
+            <li>
+                Pilih produk yang diinginkan.
+            </li>
+
+            <li>
+                Klik tombol tambah ke keranjang.
+            </li>
+
+            <li>
+                Hubungi kami untuk melakukan
+                pemesanan.
+            </li>
+
+            <li>
+                Lakukan pembayaran.
+            </li>
+
+        </ol>
+
+    </section>
+
+
+
+    <!-- =====================================
+         TABEL HARGA
+    ====================================== -->
+
+    <section>
+
+
+        <div class="judul">
+
+            <h2>
+                Daftar Harga
+            </h2>
+
+        </div>
+
+
+        <table>
+
+
+            <tr>
+
+                <th>
+                    No
+                </th>
+
+                <th>
+                    Produk
+                </th>
+
+                <th>
+                    Kategori
+                </th>
+
+                <th>
+                    Harga
+                </th>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    1
+                </td>
+
+                <td>
+                    Tas Wanita
+                </td>
+
+                <td>
+                    Fashion
+                </td>
+
+                <td>
+                    Rp 150.000
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    2
+                </td>
+
+                <td>
+                    Jam Tangan
+                </td>
+
+                <td>
+                    Aksesoris
+                </td>
+
+                <td>
+                    Rp 120.000
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    3
+                </td>
+
+                <td>
+                    Sepatu Casual
+                </td>
+
+                <td>
+                    Fashion
+                </td>
+
+                <td>
+                    Rp 200.000
+                </td>
+
+            </tr>
+
+
+            <tr>
+
+                <td>
+                    4
+                </td>
+
+                <td>
+                    Hijab
+                </td>
+
+                <td>
+                    Fashion
+                </td>
+
+                <td>
+                    Rp 36.000
+                </td>
+
+            </tr>
+
+
+        </table>
+
+    </section>
+
+
+
+    <!-- =====================================
+         VIDEO DAN AUDIO
+    ====================================== -->
+
+    <section
+        id="media"
+        class="media"
+    >
+
+
+        <div class="judul">
+
+            <h2>
+                Media
+            </h2>
+
+            <p>
+                Contoh penggunaan video dan audio
+            </p>
+
+        </div>
+
+
+        <h3>
+            Video
+        </h3>
+
+
+        <iframe
+            src="https://www.youtube.com/embed/ScMzIvxBSi4"
+            title="Video ArdyShop"
+            allowfullscreen>
+        </iframe>
+
+
+        <h3>
+            Audio
+        </h3>
+
+
+        <audio controls>
+
+            <source
+                src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                type="audio/mpeg"
+            >
+
+            Browser Anda tidak mendukung audio.
+
+        </audio>
+
+
+        <p>
+
+            Kunjungi juga:
+
+            <a
+                class="link"
+                href="https://www.google.com"
+                target="_blank"
+            >
+                Google
+            </a>
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         FORM KONTAK
+    ====================================== -->
+
+    <section id="kontak">
+
+
+        <div class="judul">
+
+            <h2>
+                Hubungi Kami
+            </h2>
+
+            <p>
+                Silakan isi form berikut
+                untuk menghubungi ArdyShop.
+            </p>
+
+        </div>
+
+
+
+        <form
+            onsubmit="kirimPesan(event)"
+        >
+
+
+            <label>
+                Nama Lengkap
+            </label>
+
+
+            <input
+                type="text"
+                id="nama"
+                placeholder="Masukkan nama"
+                required
+            >
+
+
+
+            <label>
+                Email
+            </label>
+
+
+            <input
+                type="email"
+                placeholder="Masukkan email"
+                required
+            >
+
+
+
+            <label>
+                Jenis Pertanyaan
+            </label>
+
+
+            <select required>
+
+                <option value="">
+                    -- Pilih --
+                </option>
+
+                <option>
+                    Produk
+                </option>
+
+                <option>
+                    Pembayaran
+                </option>
+
+                <option>
+                    Pengiriman
+                </option>
+
+                <option>
+                    Keluhan
+                </option>
+
+            </select>
+
+
+
+            <label>
+                Pesan
+            </label>
+
+
+            <textarea
+                placeholder="Tulis pesan..."
+                required
+            ></textarea>
+
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+
+                Kirim Pesan
+
+            </button>
+
+
+        </form>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+
+        <h3>
+            ArdyShop
+        </h3>
+
+
+        <p>
+            Belanja mudah, aman, dan nyaman.
+        </p>
+
+
+        <p>
+            Instagram | Facebook | TikTok
+        </p>
+
+
+        <p>
+            © 2026 ArdyShop
+        </p>
+
+
+    </footer>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+
+
+        // Fungsi tombol tambah ke keranjang
+
+        function tambahKeranjang(namaProduk) {
+
+            alert(
+                namaProduk +
+                " berhasil ditambahkan ke keranjang!"
+            );
+
+        }
+
+
+
+        // Fungsi form kontak
+
+        function kirimPesan(event) {
+
+            // Mencegah halaman reload
+
+            event.preventDefault();
+
+
+            // Mengambil nama dari input
+
+            let nama =
+                document
+                .getElementById("nama")
+                .value;
+
+
+            // Menampilkan pesan
+
+            alert(
+                "Terima kasih " +
+                nama +
+                "! Pesan berhasil dikirim."
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
